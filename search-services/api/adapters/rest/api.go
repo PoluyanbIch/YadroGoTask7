@@ -293,7 +293,7 @@ func NewISearchHandler(log *slog.Logger, searcher core.Searcher, cfg config.Conf
 	}
 }
 
-func NewLoginHandler(authService *aaa.AAA) http.HandlerFunc {
+func NewLoginHandler(log *slog.Logger, authService *aaa.AAA) http.HandlerFunc {
 	type LoginRequest struct {
 		Name     string `json:"name"`
 		Password string `json:"password"`
@@ -313,6 +313,8 @@ func NewLoginHandler(authService *aaa.AAA) http.HandlerFunc {
 
 		w.Header().Set("Content-Type", "text/plain")
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(token))
+		if _, err := w.Write([]byte(token)); err != nil {
+			log.Error("write error", "error", err)
+		}
 	}
 }

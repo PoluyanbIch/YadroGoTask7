@@ -53,7 +53,7 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	mux.Handle("POST /api/login", rest.NewLoginHandler(&aaaService))
+	mux.Handle("POST /api/login", rest.NewLoginHandler(log, &aaaService))
 
 	mux.Handle("GET /api/ping", rest.NewPingHandler(log, map[string]core.Pinger{"words": wordsClient, "update": updateClient, "search": searchClient}, cfg))
 
