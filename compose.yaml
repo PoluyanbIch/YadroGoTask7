@@ -16,6 +16,11 @@ services:
       - WORDS_ADDRESS=words:8080
       - UPDATE_ADDRESS=update:8080
       - SEARCH_ADDRESS=search:8080
+      - SEARCH_CONCURRENCY=10
+      - SEARCH_RATE=100
+      - ADMIN_USER=admin
+      - ADMIN_PASSWORD=password
+      - TOKEN_TTL=2m
     depends_on:
       - words
       - update

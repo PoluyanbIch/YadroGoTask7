@@ -7,4 +7,8 @@ var (
 	ErrServiceUnavailable = errors.New("service unavailable")
 	ErrInternal           = errors.New("internal error")
 	ErrUpdateInProgress   = errors.New("update in progress")
+
+	ErrInvalidCredentials = errors.New("invalid credentials")
+	ErrInvalidToken       = errors.New("invalid token")
+	ErrUnauthorised       = errors.New("unauthorise")
 )

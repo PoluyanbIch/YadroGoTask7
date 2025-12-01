@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"yadro.com/course/api/adapters/aaa"
 	"yadro.com/course/api/config"
 	"yadro.com/course/api/core"
 )
@@ -289,5 +290,29 @@ func NewISearchHandler(log *slog.Logger, searcher core.Searcher, cfg config.Conf
 			log.Error("failed to encode search response", "error", err)
 			http.Error(w, `{"error": "internal server error"}`, http.StatusInternalServerError)
 		}
+	}
+}
+
+func NewLoginHandler(authService *aaa.AAA) http.HandlerFunc {
+	type LoginRequest struct {
+		Name     string `json:"name"`
+		Password string `json:"password"`
+	}
+	return func(w http.ResponseWriter, r *http.Request) {
+		var req LoginRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			http.Error(w, "Bad Request", http.StatusBadRequest)
+			return
+		}
+
+		token, err := authService.Login(req.Name, req.Password)
+		if err != nil {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+
+		w.Header().Set("Content-Type", "text/plain")
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte(token))
 	}
 }
